@@ -6,6 +6,13 @@
 
 # PARALLAX — DIBZ
 
+## Public observation and scientific checks
+
+The [portfolio observation plate](https://arni1596.github.io/projects/parallax/) presents M101 channel 102 and its source credit. Team DIBZ's complete viewer remains subject to application redistribution clearance. The data rights decision and credits are recorded in the [scientific asset release summary](release/PARALLAX_ASSET_RIGHTS_SUMMARY.md) and [attribution](release/ATTRIBUTION.md).
+
+Run `npm run check:contracts` to verify that the observation contract rejects synthetic substitutions, checks masks and source hashes, and rejects stale or rewritten metadata. The archived coordination notes below document an earlier import stage.
+
+
 **FIND → SEE → VERIFY** · NASA Space Apps Challenge 2026
 
 Team DIBZ is preparing a scientifically responsible interactive investigation of authentic SPHEREx / NASA-IPAC IRSA observations.
