@@ -2,7 +2,6 @@ import {samplePixel} from './model.ts';
 import type {Observation,ObservationData,Sample} from './model.ts';
 
 export interface InspectionIdentity {observationId:string;x:number;y:number}
-/** Interaction identity only. Scientific state stays in the selected observation and sample. */
 export function inspectionMatches(action:InspectionIdentity|null,observationId:string,pixel:{x:number;y:number}){
  return action!==null&&action.observationId===observationId&&action.x===pixel.x&&action.y===pixel.y;
 }
@@ -22,7 +21,6 @@ export function explainPixel(sample:Sample){
   sourceNote:sample.flagNames.includes('SOURCE')?'SOURCE is descriptive and is not an exclusion under this policy.':null
  };
 }
-/** Select an actual excluded pixel within the documented native core, nearest its WCS position. */
 export function flaggedCorePixel(o:Observation,d:ObservationData){
  const [height,width]=o.dimensions,[cx,cy]=o.wcs.targetPixel,r=o.quality.sourceCore.radiusPixels;
  let best:{x:number;y:number}|null=null,distance=Infinity;
@@ -33,7 +31,6 @@ export function flaggedCorePixel(o:Observation,d:ObservationData){
  return best;
 }
 
-/** Prefer a recorded reference, but validate it against the active native buffers. */
 export function usableReferencePixel(o:Observation,d:ObservationData){
  for(const p of o.referencePixels)if(samplePixel(o,d,p.x,p.y).accepted)return {x:p.x,y:p.y};
  const [height,width]=o.dimensions;

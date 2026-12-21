@@ -10,5 +10,4 @@ select,input,option,.reveal-corner strong,.wave-select select,.atlas-evidence su
 
 .passport-act dt{white-space:normal;overflow-wrap:anywhere;min-width:0;line-height:1.5}.passport-act dd{min-width:0}
 
-/* P0: keep the existing source disclosure within small viewports. */
 .observatory-tools nav{width:min(430px,90vw);max-height:70vh;overflow:auto;overscroll-behavior:contain}.observatory-tools nav p{font-size:12px;line-height:1.6;margin:0;overflow-wrap:anywhere}.observatory-tools nav h2{font-size:17px;margin:8px 0 0}.observatory-tools nav a{overflow-wrap:anywhere}.sky-content>img{object-fit:contain}

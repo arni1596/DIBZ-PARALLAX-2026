@@ -14,7 +14,6 @@ export function sharedContrast(a:Plane,b:Plane,indices?:readonly number[],preset
  const at=(q:number)=>{const k=(values.length-1)*q,l=Math.floor(k);return values[l]+(values[Math.ceil(k)]-values[l])*(k-l)};
  const low=at(.005),high=Math.max(preset==='linear'?at(.995):values[values.length-1],low+Math.max(1e-9,Math.abs(low)*1e-9));return {low,high,soft:Math.max((at(.99)-low)*.12,(high-low)*.0001,1e-9)};
 }
-/** Means, A-minus-B and A/B all use the same intersection of eligible native pixels. */
 export function compareSamples(a:Plane,b:Plane,indices:readonly number[]):ComparisonStats {
  checkPlane(a);checkPlane(b);if(a.image.length!==b.image.length)throw Error('Comparison requires a common native grid');checkIndices(a,indices);checkIndices(b,indices);
  let commonCount=0,sumA=0,sumB=0,excludedA=0,excludedB=0;for(const i of indices){const ea=eligible(a,i),eb=eligible(b,i);if(!ea)excludedA++;if(!eb)excludedB++;if(ea&&eb){commonCount++;sumA+=a.image[i];sumB+=b.image[i]}}
@@ -39,7 +38,6 @@ export function buildRecord(state:ComparisonState,d:Metadata,stats:ComparisonSta
 }
 export type ComparisonRecord=ReturnType<typeof buildRecord>;
 export function encodeRecord(record:ComparisonRecord):string {return '#compare='+encodeURIComponent(JSON.stringify(record))}
-/** Metadata is required so channel identities and source provenance cannot be supplied by a share link. */
 export function decodeRecord(fragment:string,d:Metadata):ComparisonRecord {
  if(!fragment.startsWith('#compare=')||fragment.length>100000)throw Error('Unsupported share fragment');let r:ComparisonRecord;try{r=JSON.parse(decodeURIComponent(fragment.slice(9)))}catch{throw Error('Invalid share record')}
  if(r.schemaVersion!==1||r.exploratory!==true||r.noScientificConclusion!==true)throw Error('Unsupported share flags');
