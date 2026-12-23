@@ -20,40 +20,28 @@ M101 has 102 wavelength channels. Those layers are spectral positions, not dates
 
 Trade-offs: the app is a static local build, so a visitor needs Node and the packaged assets. Display stretches change appearance only. Side-by-side views are not registered comparisons. Wavelength labels taken from visualization metadata stay marked unverified for calibration. The public exhibit at https://arni1596.github.io/projects/parallax/ is a credited image page; the full viewer runs from this repository.
 
+## Source data and reproduction
+
+I contributed to scientific validation and release integration as part of Team DIBZ. The [public exhibit](https://arni1596.github.io/projects/parallax/) shows a credited M101 observation. The local viewer provides the numerical investigation and comparison safeguards.
+
+| Product | Source and transformation | Boundary |
+| --- | --- | --- |
+| M101 spectrum | [IRSA demo FITS](https://irsa.ipac.caltech.edu/data/demos/notebooks/spherex/M101_irsa.fits); 102 channels with image, variance and flag arrays matched to the parent | Demonstration data. No archive release or DOI assigned |
+| Dated M101 field, R Draconis and 3I/ATLAS | SPHEREx QR2 public archive images and recorded cutouts; versioned native pixels, quality masks and display previews | Treat dated views independently. An ephemeris marker is a prediction |
+
+See [attribution](release/ATTRIBUTION.md), the [source-data setup](release/PARALLAX_DATA_INSTALL.md), and a [reviewer walkthrough](docs/portfolio-walkthrough.md).
+
 ## Verification
 
-```text
-$ npm test
-> parallax-m101-explorer@0.2.0 test
-> node --test tests/*.test.mjs
+Supported setup uses Node 24 and Python 3.12 or later. Run these checks from the repository root.
 
-1..65
-# tests 65
-# suites 0
-# pass 65
-# fail 0
-# cancelled 0
-# skipped 0
-# todo 0
-# duration_ms 5414.587209
+```bash
+npm ci
+python release/verify_assets.py
+python -m unittest discover -s tests -p test_release_assets.py
+npm test
+npm run lint
+npm run build
 ```
 
-```text
-$ python3 -m unittest discover -s tests -p test_rdra_pipeline.py -v
-test_missing_flags_fails (test_rdra_pipeline.RdraPipelineTests.test_missing_flags_fails) ... ok
-test_missing_timestamp_fails (test_rdra_pipeline.RdraPipelineTests.test_missing_timestamp_fails) ... ok
-test_noninteger_flags_fail (test_rdra_pipeline.RdraPipelineTests.test_noninteger_flags_fail) ... ok
-test_preparation_reproduces_versioned_assets_offline (test_rdra_pipeline.RdraPipelineTests.test_preparation_reproduces_versioned_assets_offline) ... ok
-test_real_slice_roundtrip_and_quality (test_rdra_pipeline.RdraPipelineTests.test_real_slice_roundtrip_and_quality) ... ok
-test_variance_shape_fails (test_rdra_pipeline.RdraPipelineTests.test_variance_shape_fails) ... ok
-test_wrong_units_fail (test_rdra_pipeline.RdraPipelineTests.test_wrong_units_fail) ... ok
-
-----------------------------------------------------------------------
-Ran 7 tests in 0.772s
-
-OK
-```
-
-`npm run typecheck`, `npm run lint`, and `npm run build` also completed successfully in the same session. Atlas original-FITS reproduction tests need extra local products under `.local-data/atlas/` and were not run here.
-
-Live exhibit: https://arni1596.github.io/projects/parallax/
+The R Draconis FITS fixture suite uses NumPy, Astropy and Pillow from `requirements-ci.txt`. Atlas original-FITS reproduction is separate and needs the exact retained source products described in the source-data setup. A missing parent is a setup failure.
